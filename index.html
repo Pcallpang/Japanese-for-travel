@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행 일본어 여정 — 나의 일본 여행 회화 수첩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E4;
+    --paper-dark:#EDE4CE;
+    --ink:#211D18;
+    --indigo:#1F3B57;
+    --indigo-deep:#132534;
+    --hanko:#B7402D;
+    --hanko-dark:#8E2E1F;
+    --gold:#B8912F;
+    --sakura:#E9B9B0;
+    --line:rgba(33,29,24,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans KR','Zen Kaku Gothic New',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184,145,47,0.05), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(31,59,87,0.05), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .jp{font-family:'Shippori Mincho', serif;}
+  .romaji{font-family:'JetBrains Mono', monospace;}
+
+  header.hero{
+    position:relative;
+    padding:64px 24px 40px;
+    text-align:center;
+    background:linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 100%);
+    color:var(--paper);
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:36px;
+    background:var(--paper);
+    clip-path: polygon(0 100%, 100% 100%, 100% 0,
+      96% 40%, 92% 0, 88% 40%, 84% 0, 80% 40%, 76% 0, 72% 40%, 68% 0, 64% 40%, 60% 0,
+      56% 40%, 52% 0, 48% 40%, 44% 0, 40% 40%, 36% 0, 32% 40%, 28% 0, 24% 40%, 20% 0,
+      16% 40%, 12% 0, 8% 40%, 4% 0, 0 40%);
+  }
+  .eyebrow{letter-spacing:0.35em; font-size:12px; color:var(--sakura); text-transform:uppercase; font-family:'JetBrains Mono', monospace;}
+  h1.title{font-family:'Shippori Mincho', serif; font-weight:800; font-size:clamp(32px,6vw,56px); margin:14px 0 6px; letter-spacing:0.02em;}
+  header.hero p.sub{font-size:15px; color:rgba(246,241,228,0.78); max-width:560px; margin:0 auto; line-height:1.7;}
+
+  .journey{
+    position:relative; z-index:1;
+    max-width:1040px; margin:0 auto;
+    padding:0 20px 8px;
+    display:flex; gap:14px; overflow-x:auto;
+    scrollbar-width:thin;
+    margin-top:28px;
+  }
+  .journey::-webkit-scrollbar{height:6px;}
+  .journey::-webkit-scrollbar-thumb{background:rgba(246,241,228,0.3); border-radius:10px;}
+  .stamp-btn{
+    flex:0 0 auto; width:92px; height:92px; border-radius:50%;
+    border:2.5px solid rgba(246,241,228,0.4);
+    background:rgba(255,255,255,0.04);
+    color:rgba(246,241,228,0.85);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer; font-family:'Shippori Mincho',serif;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    position:relative;
+  }
+  .stamp-btn .num{font-family:'JetBrains Mono',monospace; font-size:10px; opacity:.7; letter-spacing:.1em;}
+  .stamp-btn .kicon{font-size:20px; margin:2px 0;}
+  .stamp-btn .klabel{font-size:11.5px; font-weight:700;}
+  .stamp-btn:hover{transform:translateY(-3px); border-color:var(--sakura);}
+  .stamp-btn.stamped{border-color:var(--hanko); background:rgba(183,64,45,0.16); color:#fff; transform:rotate(-4deg);}
+  .stamp-btn.stamped::after{
+    content:"完了"; position:absolute; top:-6px; right:-4px;
+    background:var(--hanko); color:#fff; font-size:9px; padding:2px 6px; border-radius:20px;
+    font-family:'Shippori Mincho',serif; font-weight:700; transform:rotate(8deg);
+    box-shadow:0 2px 4px rgba(0,0,0,.3);
+  }
+
+  main{max-width:960px; margin:0 auto; padding:20px 20px 100px; position:relative; z-index:1;}
+  .stage{margin-top:64px; scroll-margin-top:24px;}
+  .stage-head{display:flex; align-items:baseline; gap:16px; margin-bottom:6px; border-bottom:2px solid var(--ink); padding-bottom:10px;}
+  .stage-head .stage-no{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--hanko); font-weight:700;}
+  .stage-head h2{font-family:'Shippori Mincho',serif; font-size:clamp(22px,3.5vw,30px); margin:0;}
+  .stage-head .jp-tag{font-family:'Shippori Mincho',serif; color:var(--indigo); opacity:.55; font-size:15px; margin-left:auto;}
+  .stage-desc{color:rgba(33,29,24,0.65); font-size:14px; margin:10px 0 22px; line-height:1.6;}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px;}
+  .card{background:#fffdf7; border:1px solid var(--line); border-radius:4px; padding:18px 18px 14px; cursor:pointer; position:relative; transition:box-shadow .2s ease;}
+  .card:hover{box-shadow:0 6px 18px rgba(31,59,87,0.1);}
+  .card .top-row{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+  .card .face-jp{font-family:'Shippori Mincho',serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:4px;}
+  .card .reading{font-size:13px; color:var(--indigo); margin-bottom:2px;}
+  .card .hangul{font-size:13.5px; color:var(--hanko-dark); font-weight:700; margin-bottom:2px;}
+  .card .romaji{font-size:11.5px; color:rgba(33,29,24,.45);}
+  .card .kr-meaning{display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:14.5px; font-weight:500; color:var(--hanko-dark);}
+  .card.flipped .kr-meaning{display:block;}
+  .speak-btn{
+    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--indigo); background:#fff; color:var(--indigo);
+    font-size:14px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:all .15s ease;
+  }
+  .speak-btn:hover{background:var(--indigo); color:#fff;}
+  .speak-btn.playing{background:var(--hanko); border-color:var(--hanko); color:#fff;}
+  .card .check{
+    position:absolute; bottom:10px; right:12px; width:22px; height:22px; border-radius:50%;
+    border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:transparent; transition:all .2s ease;
+  }
+  .card .check.done{background:var(--indigo); border-color:var(--indigo); color:#fff;}
+
+  .quiz-section{margin-top:80px; background:var(--indigo-deep); color:var(--paper); border-radius:6px; padding:36px 28px; text-align:center;}
+  .quiz-section h2{font-family:'Shippori Mincho',serif; font-size:26px; margin:0 0 8px;}
+  .quiz-section p{color:rgba(246,241,228,.7); font-size:14px; margin:0 0 22px;}
+  .quiz-start-btn{background:var(--hanko); color:#fff; border:none; padding:13px 30px; border-radius:30px; font-size:15px; font-weight:700; cursor:pointer; font-family:'Noto Sans KR'; letter-spacing:.02em; transition:transform .2s ease, background .2s ease;}
+  .quiz-start-btn:hover{background:var(--hanko-dark); transform:translateY(-2px);}
+  .quiz-box{display:none; max-width:520px; margin:0 auto; text-align:left;}
+  .quiz-box.active{display:block;}
+  .quiz-progress{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--sakura); margin-bottom:10px;}
+  .quiz-q{background:rgba(255,255,255,0.06); border-radius:6px; padding:22px; margin-bottom:16px;}
+  .quiz-q .prompt-label{font-size:11px; letter-spacing:.15em; color:rgba(246,241,228,.5); text-transform:uppercase; font-family:'JetBrains Mono',monospace;}
+  .quiz-q .prompt{font-family:'Shippori Mincho',serif; font-size:22px; margin-top:8px;}
+  .quiz-opts{display:grid; gap:10px;}
+  .quiz-opt{background:rgba(255,255,255,0.05); border:1.5px solid rgba(246,241,228,0.2); color:var(--paper); padding:12px 16px; border-radius:6px; text-align:left; cursor:pointer; font-size:14.5px; font-family:'Noto Sans KR'; transition:all .15s ease;}
+  .quiz-opt:hover{border-color:var(--sakura);}
+  .quiz-opt.correct{background:rgba(90,140,90,0.35); border-color:#7CA37C;}
+  .quiz-opt.wrong{background:rgba(183,64,45,0.35); border-color:var(--hanko);}
+  .quiz-result{display:none; text-align:center;}
+  .quiz-result.active{display:block;}
+  .quiz-result .score{font-family:'Shippori Mincho',serif; font-size:48px; color:#fff; margin:12px 0;}
+  .quiz-nav-btn{margin-top:14px; background:transparent; border:1.5px solid rgba(246,241,228,.4); color:var(--paper); padding:9px 20px; border-radius:24px; cursor:pointer; font-family:'Noto Sans KR';}
+  .quiz-nav-btn:hover{border-color:var(--sakura);}
+
+  .voice-banner{max-width:900px; margin:0 auto; padding:0 20px; display:none;}
+  .voice-banner.show{display:block;}
+  .voice-banner .box{margin-top:18px; background:#FCEFCB; border:1px solid rgba(184,145,47,0.4); color:var(--ink); font-size:13px; padding:10px 16px; border-radius:6px;}
+
+  footer{text-align:center; padding:30px 20px 50px; font-size:12px; color:rgba(33,29,24,.4); font-family:'JetBrains Mono',monospace;}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Nihongo Ryokou Techou · 여권 속 회화 수첩</div>
+  <h1 class="title">旅の日本語</h1>
+  <p class="sub">공항에 내리는 순간부터 숙소로 돌아오는 밤까지 — 여행 동선을 따라가며 실전 회화를 익히는 나만의 여권 수첩입니다. 카드의 스피커 버튼을 누르면 발음을 들을 수 있어요.</p>
+  <nav class="journey" id="journeyNav"></nav>
+</header>
+
+<div class="voice-banner" id="voiceBanner"><div class="box">이 브라우저에는 일본어 음성이 없어 기본 음성으로 재생돼요. 발음은 로마자 표기를 참고해주세요.</div></div>
+
+<main id="main"></main>
+
+<footer>MADE FOR A TRIP TO JAPAN · すべての旅は言葉から始まる</footer>
+
+<script>
+// 각 항목: [일본어 원문, 히라가나 읽기, 로마자, 한글 독음, 한국어 뜻]
+const STAGES = [
+  {
+    id:"greet", num:"01", icon:"👋", label:"인사", jpTag:"挨拶・基本表現",
+    title:"인사와 기본 표현", desc:"어디서든 통하는 첫 마디. 기초 회화가 되신다면 가볍게 훑고 넘어가세요.",
+    phrases:[
+      ["こんにちは","こんにちは","kon'nichiwa","콘니치와","안녕하세요 (낮 인사)"],
+      ["ありがとうございます","ありがとうございます","arigatou gozaimasu","아리가토 고자이마스","감사합니다"],
+      ["すみません","すみません","sumimasen","스미마센","죄송합니다 / 실례합니다 (부를 때도 사용)"],
+      ["お願いします","おねがいします","onegaishimasu","오네가이시마스","부탁합니다"],
+      ["はい / いいえ","はい / いいえ","hai / iie","하이 / 이이에","네 / 아니요"],
+      ["わかりません","わかりません","wakarimasen","와카리마센","잘 모르겠어요"],
+      ["日本語が少しできます","にほんごが すこし できます","nihongo ga sukoshi dekimasu","니홍고가 스코시 데키마스","일본어를 조금 할 수 있어요"],
+      ["もう一度お願いします","もういちど おねがいします","mou ichido onegaishimasu","모- 이치도 오네가이시마스","다시 한번 말씀해 주세요"],
+      ["どういたしまして","どういたしまして","dou itashimashite","도- 이타시마시테","천만에요"],
+      ["大丈夫です","だいじょうぶです","daijoubu desu","다이죠-부데스","괜찮아요"],
+      ["ちょっと待ってください","ちょっと まってください","chotto matte kudasai","춋토 맛테 쿠다사이","잠시만 기다려 주세요"],
+      ["はじめまして","はじめまして","hajimemashite","하지메마시테","처음 뵙겠습니다"],
+      ["よろしくお願いします","よろしく おねがいします","yoroshiku onegaishimasu","요로시쿠 오네가이시마스","잘 부탁드립니다"],
+      ["お元気ですか","おげんきですか","ogenki desu ka","오겡키데스카","잘 지내세요?"]
+    ]
+  },
+  {
+    id:"transit", num:"02", icon:"✈️", label:"공항·교통", jpTag:"空港・交通",
+    title:"공항과 이동", desc:"입국 심사를 지나 숙소까지, 표를 사고 길을 찾을 때 쓰는 표현입니다.",
+    phrases:[
+      ["荷物はどこですか","にもつは どこですか","nimotsu wa doko desu ka","니모츠와 도코데스카","짐(수하물)은 어디서 찾나요?"],
+      ["新宿行きの切符を一枚ください","しんじゅくゆきの きっぷを いちまい ください","shinjuku yuki no kippu wo ichimai kudasai","신주쿠유키노 킷푸오 이치마이 쿠다사이","신주쿠행 표 한 장 주세요"],
+      ["この電車は新宿に止まりますか","このでんしゃは しんじゅくに とまりますか","kono densha wa shinjuku ni tomarimasu ka","코노 덴샤와 신주쿠니 토마리마스카","이 열차는 신주쿠에 서나요?"],
+      ["何番線ですか","なんばんせんですか","nanbansen desu ka","난반센데스카","몇 번 승강장인가요?"],
+      ["タクシー乗り場はどこですか","タクシーのりばは どこですか","takushii noriba wa doko desu ka","타쿠시- 노리바와 도코데스카","택시 승강장은 어디인가요?"],
+      ["ここまでお願いします","ここまで おねがいします","koko made onegaishimasu","코코마데 오네가이시마스","(지도를 가리키며) 여기까지 가주세요"],
+      ["ICカードをチャージしたいです","アイシーカードを チャージしたいです","IC kaado wo chaaji shitai desu","아이시- 카-도오 챠-지시타이데스","교통카드를 충전하고 싶어요"],
+      ["空港までどれくらいかかりますか","くうこうまで どれくらい かかりますか","kuukou made dorekurai kakarimasu ka","쿠-코-마데 도레쿠라이 카카리마스카","공항까지 얼마나 걸리나요?"],
+      ["乗り換えはどこですか","のりかえは どこですか","norikae wa doko desu ka","노리카에와 도코데스카","환승은 어디서 하나요?"],
+      ["忘れ物をしました","わすれものを しました","wasuremono wo shimashita","와스레모노오 시마시타","물건을 두고 내렸어요"],
+      ["終電は何時ですか","しゅうでんは なんじですか","shuuden wa nanji desu ka","슈-덴와 난지데스카","막차는 몇 시인가요?"],
+      ["バス停はどこですか","バスていは どこですか","basutei wa doko desu ka","바스테-와 도코데스카","버스 정류장은 어디인가요?"],
+      ["この席は空いていますか","このせきは あいていますか","kono seki wa aiteimasu ka","코노 세키와 아이테이마스카","이 자리 비어있나요?"],
+      ["遅延していますか","ちえんしていますか","chien shiteimasu ka","치엔시테이마스카","지연되고 있나요?"]
+    ]
+  },
+  {
+    id:"stay", num:"03", icon:"🏨", label:"숙소", jpTag:"宿泊",
+    title:"숙소에서", desc:"체크인부터 체크아웃까지, 호텔·료칸 프런트에서 자주 쓰는 표현입니다.",
+    phrases:[
+      ["チェックインをお願いします","チェックインを おねがいします","check-in wo onegaishimasu","첵쿠인오 오네가이시마스","체크인 부탁드립니다"],
+      ["予約したキムです","よやくした キムです","yoyaku shita Kimu desu","요야쿠시타 키무데스","예약한 김OO입니다"],
+      ["Wi-Fiのパスワードを教えてください","ワイファイの パスワードを おしえてください","wifi no password wo oshiete kudasai","와이화이노 파스와-도오 오시에테 쿠다사이","와이파이 비밀번호 알려주세요"],
+      ["タオルをもう一枚もらえますか","タオルを もういちまい もらえますか","taoru wo mou ichimai moraemasu ka","타오루오 모- 이치마이 모라에마스카","수건 한 장 더 받을 수 있나요?"],
+      ["チェックアウトは何時ですか","チェックアウトは なんじですか","check-out wa nanji desu ka","첵쿠아우토와 난지데스카","체크아웃은 몇 시인가요?"],
+      ["荷物を預かってもらえますか","にもつを あずかって もらえますか","nimotsu wo azukatte moraemasu ka","니모츠오 아즈캇테 모라에마스카","짐을 맡아주실 수 있나요?"],
+      ["部屋を変えてもらえますか","へやを かえて もらえますか","heya wo kaete moraemasu ka","헤야오 카에테 모라에마스카","방을 바꿔주실 수 있나요?"],
+      ["静かな部屋がいいです","しずかな へやが いいです","shizukana heya ga ii desu","시즈카나 헤야가 이이데스","조용한 방이 좋아요"],
+      ["朝食は何時からですか","ちょうしょくは なんじからですか","choushoku wa nanji kara desu ka","쵸-쇼쿠와 난지카라데스카","조식은 몇 시부터인가요?"],
+      ["コインランドリーはありますか","コインランドリーは ありますか","coin laundry wa arimasu ka","코인란도리-와 아리마스카","코인세탁실 있나요?"],
+      ["部屋にドライヤーはありますか","へやに ドライヤーは ありますか","heya ni dryer wa arimasu ka","헤야니 도라이야-와 아리마스카","방에 드라이기 있나요?"],
+      ["大浴場は何時までですか","だいよくじょうは なんじまでですか","daiyokujou wa nanji made desu ka","다이요쿠죠-와 난지마데데스카","대욕장은 몇 시까지인가요?"],
+      ["タクシーを呼んでもらえますか","タクシーを よんでもらえますか","takushii wo yonde moraemasu ka","타쿠시-오 욘데 모라에마스카","택시 좀 불러주실 수 있나요?"],
+      ["部屋の鍵をなくしました","へやの かぎを なくしました","heya no kagi wo nakushimashita","헤야노 카기오 나쿠시마시타","방 열쇠를 잃어버렸어요"]
+    ]
+  },
+  {
+    id:"food", num:"04", icon:"🍜", label:"식당", jpTag:"食事",
+    title:"식당에서", desc:"자리 안내부터 주문, 계산까지 — 맛있는 한 끼를 위한 표현입니다.",
+    phrases:[
+      ["二人です","ふたりです","futari desu","후타리데스","(몇 명이냐는 질문에) 두 명입니다"],
+      ["メニューを見せてください","メニューを みせてください","menu wo misete kudasai","메뉴- 오미세테 쿠다사이","메뉴 보여주세요"],
+      ["おすすめは何ですか","おすすめは なんですか","osusume wa nan desu ka","오스스메와 난데스카","추천 메뉴가 뭔가요?"],
+      ["これをください","これを ください","kore wo kudasai","코레오 쿠다사이","이거 주세요"],
+      ["辛くしないでください","からくしないで ください","karaku shinaide kudasai","카라쿠 시나이데 쿠다사이","맵지 않게 해주세요"],
+      ["お会計お願いします","おかいけい おねがいします","okaikei onegaishimasu","오카이케- 오네가이시마스","계산 부탁합니다"],
+      ["とても美味しかったです","とても おいしかったです","totemo oishikatta desu","토테모 오이시캇타데스","정말 맛있었어요"],
+      ["卵アレルギーがあります","たまごアレルギーが あります","tamago allergy ga arimasu","타마고 아레루기-가 아리마스","계란 알레르기가 있어요"],
+      ["禁煙席をお願いします","きんえんせきを おねがいします","kin'en seki wo onegaishimasu","킨엔세키오 오네가이시마스","금연석 부탁합니다"],
+      ["お水をください","おみずを ください","omizu wo kudasai","오미즈오 쿠다사이","물 좀 주세요"],
+      ["取り皿をもらえますか","とりざらを もらえますか","torizara wo moraemasu ka","토리자라오 모라에마스카","앞접시 좀 주실 수 있나요?"],
+      ["おかわりできますか","おかわり できますか","okawari dekimasu ka","오카와리 데키마스카","리필 되나요?"],
+      ["持ち帰りできますか","もちかえり できますか","mochikaeri dekimasu ka","모치카에리 데키마스카","포장 되나요?"],
+      ["別々に会計お願いします","べつべつに かいけい おねがいします","betsubetsu ni kaikei onegaishimasu","베츠베츠니 카이케- 오네가이시마스","따로 계산해 주세요"]
+    ]
+  },
+  {
+    id:"shop", num:"05", icon:"🛍️", label:"쇼핑", jpTag:"買い物",
+    title:"쇼핑할 때", desc:"가격을 묻고, 면세 받고, 원하는 색을 찾는 매장 회화입니다.",
+    phrases:[
+      ["これいくらですか","これ いくらですか","kore ikura desu ka","코레 이쿠라데스카","이거 얼마예요?"],
+      ["試着してもいいですか","しちゃくしても いいですか","shichaku shitemo ii desu ka","시챠쿠시테모 이이데스카","입어봐도 되나요?"],
+      ["免税できますか","めんぜい できますか","menzei dekimasu ka","멘제- 데키마스카","면세 되나요?"],
+      ["カードで払えますか","カードで はらえますか","card de haraemasu ka","카-도데 하라에마스카","카드로 결제할 수 있나요?"],
+      ["少し安くなりますか","すこし やすく なりますか","sukoshi yasuku narimasu ka","스코시 야스쿠 나리마스카","조금 깎아 주실 수 있나요?"],
+      ["別々の袋に入れてください","べつべつの ふくろに いれてください","betsubetsu no fukuro ni irete kudasai","베츠베츠노 후쿠로니 이레테 쿠다사이","따로따로 봉투에 담아주세요"],
+      ["他の色はありますか","ほかの いろは ありますか","hoka no iro wa arimasu ka","호카노 이로와 아리마스카","다른 색상도 있나요?"],
+      ["レシートをください","レシートを ください","receipt wo kudasai","레시-토오 쿠다사이","영수증 주세요"],
+      ["ラッピングしてもらえますか","ラッピングして もらえますか","wrapping shite moraemasu ka","랏핑구시테 모라에마스카","포장해 주실 수 있나요?"],
+      ["サイズを測ってもらえますか","サイズを はかって もらえますか","size wo hakatte moraemasu ka","사이즈오 하캇테 모라에마스카","사이즈 재주실 수 있나요?"],
+      ["ポイントカードはありますか","ポイントカードは ありますか","point card wa arimasu ka","포인토카-도와 아리마스카","포인트 카드 있나요?"],
+      ["現金しか使えませんか","げんきんしか つかえませんか","genkin shika tsukaemasen ka","겐킨시카 츠카에마셍카","현금만 되나요?"],
+      ["おすすめのお土産はありますか","おすすめの おみやげは ありますか","osusume no omiyage wa arimasu ka","오스스메노 오미야게와 아리마스카","추천하는 기념품 있나요?"],
+      ["閉店は何時ですか","へいてんは なんじですか","heiten wa nanji desu ka","헤이텐와 난지데스카","폐점은 몇 시인가요?"]
+    ]
+  },
+  {
+    id:"sight", num:"06", icon:"⛩️", label:"관광", jpTag:"観光",
+    title:"관광지에서", desc:"티켓을 사고, 사진을 찍고, 길을 물을 때 쓰는 표현입니다.",
+    phrases:[
+      ["大人二枚お願いします","おとな にまい おねがいします","otona nimai onegaishimasu","오토나 니마이 오네가이시마스","성인 두 장 부탁합니다"],
+      ["ここで写真を撮ってもいいですか","ここで しゃしんを とっても いいですか","koko de shashin wo tottemo ii desu ka","코코데 샤신오 톳테모 이이데스카","여기서 사진 찍어도 되나요?"],
+      ["写真を撮っていただけますか","しゃしんを とって いただけますか","shashin wo totte itadakemasu ka","샤신오 톳테 이타다케마스카","사진 좀 찍어 주실 수 있나요?"],
+      ["一番近いトイレはどこですか","いちばん ちかい トイレは どこですか","ichiban chikai toilet wa doko desu ka","이치반 치카이 토이레와 도코데스카","가장 가까운 화장실은 어디인가요?"],
+      ["おすすめの観光地はありますか","おすすめの かんこうちは ありますか","osusume no kankouchi wa arimasu ka","오스스메노 캉코-치와 아리마스카","추천하는 관광지가 있나요?"],
+      ["ここから歩いて行けますか","ここから あるいて いけますか","koko kara aruite ikemasu ka","코코카라 아루이테 이케마스카","여기서 걸어서 갈 수 있나요?"],
+      ["何時まで開いていますか","なんじまで あいていますか","nanji made aiteimasu ka","난지마데 아이테이마스카","몇 시까지 문을 여나요?"],
+      ["案内所はどこですか","あんないじょは どこですか","annaijo wa doko desu ka","안나이죠와 도코데스카","안내소는 어디인가요?"],
+      ["おすすめの写真スポットはどこですか","おすすめの しゃしんスポットは どこですか","osusume no shashin spot wa doko desu ka","오스스메노 샤신 스폿토와 도코데스카","추천하는 포토스팟은 어디인가요?"],
+      ["日本語のパンフレットはありますか","にほんごの パンフレットは ありますか","nihongo no pamphlet wa arimasu ka","니홍고노 팜후렛토와 아리마스카","일본어 팜플렛 있나요?"],
+      ["音声ガイドはありますか","おんせいガイドは ありますか","onsei guide wa arimasu ka","온세- 가이도와 아리마스카","음성 가이드 있나요?"],
+      ["予約が必要ですか","よやくが ひつようですか","yoyaku ga hitsuyou desu ka","요야쿠가 히츠요-데스카","예약이 필요한가요?"],
+      ["待ち時間はどれくらいですか","まちじかんは どれくらいですか","machi jikan wa dorekurai desu ka","마치지캉와 도레쿠라이데스카","대기 시간은 얼마나 되나요?"],
+      ["展望台はどこですか","てんぼうだいは どこですか","tenboudai wa doko desu ka","텐보-다이와 도코데스카","전망대는 어디인가요?"]
+    ]
+  },
+  {
+    id:"smalltalk", num:"07", icon:"💬", label:"스몰토크", jpTag:"世間話",
+    title:"현지인과 스몰토크", desc:"기초 회화가 되신다면, 짧은 잡담으로 여행이 훨씬 즐거워져요.",
+    phrases:[
+      ["今日はいい天気ですね","きょうは いいてんきですね","kyou wa ii tenki desu ne","쿄-와 이- 텐키데스네","오늘 날씨 좋네요"],
+      ["どこから来ましたか","どこから きましたか","doko kara kimashita ka","도코카라 키마시타카","어디서 오셨어요?"],
+      ["韓国から来ました","かんこくから きました","kankoku kara kimashita","캉코쿠카라 키마시타","한국에서 왔어요"],
+      ["日本は初めてです","にほんは はじめてです","nihon wa hajimete desu","니혼와 하지메테데스","일본은 처음이에요"],
+      ["とても楽しいです","とても たのしいです","totemo tanoshii desu","토테모 타노시-데스","정말 즐거워요"],
+      ["また来たいです","また きたいです","mata kitai desu","마타 키타이데스","또 오고 싶어요"],
+      ["おすすめの場所はありますか","おすすめの ばしょは ありますか","osusume no basho wa arimasu ka","오스스메노 바쇼와 아리마스카","추천하는 곳이 있나요?"],
+      ["いい旅を","いいたびを","ii tabi wo","이- 타비오","좋은 여행 되세요 (인사)"]
+    ]
+  },
+  {
+    id:"emg", num:"08", icon:"🚨", label:"긴급상황", jpTag:"緊急事態",
+    title:"긴급 상황에서", desc:"쓸 일이 없기를 바라지만, 알아두면 든든한 표현들입니다.",
+    phrases:[
+      ["助けてください","たすけてください","tasukete kudasai","타스케테 쿠다사이","도와주세요"],
+      ["具合が悪いです","ぐあいが わるいです","guai ga warui desu","구아이가 와루이데스","몸이 안 좋아요"],
+      ["病院はどこですか","びょういんは どこですか","byouin wa doko desu ka","뵤-인와 도코데스카","병원은 어디인가요?"],
+      ["財布をなくしました","さいふを なくしました","saifu wo nakushimashita","사이후오 나쿠시마시타","지갑을 잃어버렸어요"],
+      ["警察を呼んでください","けいさつを よんでください","keisatsu wo yonde kudasai","케-사츠오 욘데 쿠다사이","경찰을 불러주세요"],
+      ["道に迷いました","みちに まよいました","michi ni mayoimashita","미치니 마요이마시타","길을 잃었어요"],
+      ["韓国語ができる人はいますか","かんこくごが できる ひとは いますか","kankokugo ga dekiru hito wa imasu ka","캉코쿠고가 데키루 히토와 이마스카","한국어 하실 수 있는 분 계신가요?"],
+      ["大使館の電話番号を教えてください","たいしかんの でんわばんごうを おしえてください","taishikan no denwa bangou wo oshiete kudasai","타이시칸노 덴와반고-오 오시에테 쿠다사이","대사관 전화번호를 알려주세요"],
+      ["パスポートをなくしました","パスポートを なくしました","passport wo nakushimashita","파스포-토오 나쿠시마시타","여권을 잃어버렸어요"],
+      ["火事です","かじです","kaji desu","카지데스","불이야! (화재예요)"],
+      ["地震です","じしんです","jishin desu","지신데스","지진이에요"],
+      ["救急車を呼んでください","きゅうきゅうしゃを よんでください","kyuukyuusha wo yonde kudasai","큐-큐-샤오 욘데 쿠다사이","구급차를 불러주세요"],
+      ["頭が痛いです","あたまが いたいです","atama ga itai desu","아타마가 이타이데스","머리가 아파요"],
+      ["保険は使えますか","ほけんは つかえますか","hoken wa tsukaemasu ka","호켄와 츠카에마스카","보험 되나요?"]
+    ]
+  }
+];
+
+const state = { done:{} };
+STAGES.forEach(s=> state.done[s.id] = new Set());
+
+function renderNav(){
+  const nav = document.getElementById('journeyNav');
+  nav.innerHTML = STAGES.map(s=>{
+    const total = s.phrases.length;
+    const doneCount = state.done[s.id].size;
+    const stamped = doneCount === total;
+    return `<button class="stamp-btn ${stamped?'stamped':''}" data-target="${s.id}" onclick="document.getElementById('${s.id}').scrollIntoView({behavior:'smooth'})">
+      <span class="num">${s.num}</span>
+      <span class="kicon">${s.icon}</span>
+      <span class="klabel">${s.label}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderStages(){
+  const main = document.getElementById('main');
+  main.innerHTML = STAGES.map(s=>`
+    <section class="stage" id="${s.id}">
+      <div class="stage-head">
+        <span class="stage-no">${s.num}</span>
+        <h2>${s.title}</h2>
+        <span class="jp-tag">${s.jpTag}</span>
+      </div>
+      <p class="stage-desc">${s.desc}</p>
+      <div class="cards">
+        ${s.phrases.map((p,i)=>`
+          <div class="card" data-stage="${s.id}" data-idx="${i}" onclick="flipCard(this,event)">
+            <div class="top-row">
+              <div class="face-jp">${p[0]}</div>
+              <button class="speak-btn" onclick="speakJP(this,'${p[0].replace(/'/g,"\\'")}',event)" title="발음 듣기">🔊</button>
+            </div>
+            <div class="reading">${p[1]}</div>
+            <div class="hangul">${p[3]}</div>
+            <div class="romaji">${p[2]}</div>
+            <div class="kr-meaning">${p[4]}</div>
+            <div class="check" onclick="toggleCheck(this,event)">✓</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `).join('') + `
+    <section class="quiz-section" id="quiz">
+      <div id="quizIntro">
+        <h2>여정 확인 퀴즈</h2>
+        <p>지금까지 익힌 표현을 무작위 10문제로 점검해 보세요.</p>
+        <button class="quiz-start-btn" onclick="startQuiz()">퀴즈 시작하기</button>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div class="quiz-q" id="quizQ"></div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div>수고하셨습니다</div>
+        <div class="score" id="quizScore"></div>
+        <button class="quiz-nav-btn" onclick="startQuiz()">다시 풀기</button>
+      </div>
+    </section>
+  `;
+}
+
+function flipCard(el, ev){
+  if(ev.target.closest('.check') || ev.target.closest('.speak-btn')) return;
+  el.classList.toggle('flipped');
+}
+function toggleCheck(el, ev){
+  ev.stopPropagation();
+  const card = el.closest('.card');
+  const stageId = card.dataset.stage;
+  const idx = card.dataset.idx;
+  const key = idx;
+  const set = state.done[stageId];
+  if(set.has(key)){ set.delete(key); el.classList.remove('done'); }
+  else{ set.add(key); el.classList.add('done'); card.classList.add('flipped'); }
+  renderNav();
+}
+
+/* ---------------- 음성(TTS) ---------------- */
+let jpVoice = null;
+let voiceChecked = false;
+
+function pickJpVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('ja')) || null;
+}
+
+function ensureVoicesLoaded(cb){
+  if(!('speechSynthesis' in window)){ cb(null); return; }
+  let v = pickJpVoice();
+  if(v){ cb(v); return; }
+  window.speechSynthesis.onvoiceschanged = ()=>{ cb(pickJpVoice()); };
+  setTimeout(()=>{ if(!voiceChecked){ cb(pickJpVoice()); } }, 400);
+}
+
+function speakJP(btn, text, ev){
+  ev.stopPropagation();
+  if(!('speechSynthesis' in window)){
+    document.getElementById('voiceBanner').classList.add('show');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ja-JP';
+  utter.rate = 0.85;
+  if(!voiceChecked){
+    voiceChecked = true;
+    ensureVoicesLoaded((v)=>{
+      jpVoice = v;
+      if(!v) document.getElementById('voiceBanner').classList.add('show');
+      if(jpVoice) utter.voice = jpVoice;
+      playUtter(btn, utter);
+    });
+  } else {
+    if(jpVoice) utter.voice = jpVoice;
+    playUtter(btn, utter);
+  }
+}
+
+function playUtter(btn, utter){
+  document.querySelectorAll('.speak-btn.playing').forEach(b=>b.classList.remove('playing'));
+  btn.classList.add('playing');
+  utter.onend = ()=> btn.classList.remove('playing');
+  utter.onerror = ()=> btn.classList.remove('playing');
+  window.speechSynthesis.speak(utter);
+}
+
+/* ---------------- QUIZ ---------------- */
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+
+function shuffle(arr){ return arr.slice().sort(()=>Math.random()-0.5); }
+
+function buildQuizPool(){
+  const all = [];
+  STAGES.forEach(s=> s.phrases.forEach(p=> all.push({jp:p[0], kr:p[4]})));
+  return all;
+}
+
+function startQuiz(){
+  const pool = buildQuizPool();
+  const shuffled = shuffle(pool);
+  quizQuestions = shuffled.slice(0, Math.min(10, shuffled.length)).map(q=>{
+    const wrongPool = shuffle(pool.filter(x=>x.kr!==q.kr)).slice(0,3).map(x=>x.kr);
+    const options = shuffle([q.kr, ...wrongPool]);
+    return { prompt:q.jp, answer:q.kr, options };
+  });
+  quizIndex = 0;
+  quizScore = 0;
+  document.getElementById('quizIntro').style.display='none';
+  document.getElementById('quizResult').classList.remove('active');
+  document.getElementById('quizBox').classList.add('active');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quizProgress').textContent = `Q${quizIndex+1} / ${quizQuestions.length}   ·   SCORE ${quizScore}`;
+  document.getElementById('quizQ').innerHTML = `
+    <div class="prompt-label">이 표현의 뜻은?</div>
+    <div class="prompt jp">${q.prompt}</div>
+    <div class="quiz-opts">
+      ${q.options.map(o=>`<button class="quiz-opt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+    </div>
+  `;
+}
+
+function answerQuiz(btn, chosen){
+  const q = quizQuestions[quizIndex];
+  const all = document.querySelectorAll('.quiz-opt');
+  all.forEach(b=>{
+    b.onclick = null;
+    if(b.textContent === q.answer) b.classList.add('correct');
+    else if(b === btn) b.classList.add('wrong');
+  });
+  if(chosen === q.answer) quizScore++;
+  setTimeout(()=>{
+    quizIndex++;
+    if(quizIndex < quizQuestions.length){ renderQuizQuestion(); }
+    else{ finishQuiz(); }
+  }, 800);
+}
+
+function finishQuiz(){
+  document.getElementById('quizBox').classList.remove('active');
+  document.getElementById('quizResult').classList.add('active');
+  document.getElementById('quizScore').textContent = `${quizScore} / ${quizQuestions.length}`;
+}
+
+renderNav();
+renderStages();
+if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
+</script>
+</body>
+</html>
