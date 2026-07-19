@@ -512,6 +512,84 @@ const SCENARIOS = [
   }
 ];
 
+// 퀴즈용 — 여행자가 아니라 '현지인/직원'이 여행자에게 건네는 말 모음
+// 형식은 STAGES와 동일: [일본어, 히라가나, 로마자, 한글 독음, 한국어 뜻]
+const LISTENING_BANK = {
+  greet:[
+    ["いらっしゃいませ","いらっしゃいませ","irasshaimase","이랏샤이마세","어서 오세요"],
+    ["少々お待ちください","しょうしょう おまちください","shoushou omachi kudasai","쇼-쇼- 오마치 쿠다사이","잠시만 기다려 주세요"],
+    ["かしこまりました","かしこまりました","kashikomarimashita","카시코마리마시타","알겠습니다 (정중한 표현)"],
+    ["大丈夫ですか","だいじょうぶですか","daijoubu desu ka","다이죠-부데스카","괜찮으세요?"],
+    ["こちらへどうぞ","こちらへ どうぞ","kochira e douzo","코치라에 도-조","이쪽으로 오세요"],
+    ["お待たせしました","おまたせしました","omatase shimashita","오마타세시마시타","오래 기다리셨습니다"],
+    ["何かお困りですか","なにか おこまりですか","nanika okomari desu ka","나니카 오코마리데스카","무슨 문제 있으신가요?"]
+  ],
+  transit:[
+    ["荷物はいくつですか","にもつは いくつですか","nimotsu wa ikutsu desu ka","니모츠와 이쿠츠데스카","짐은 몇 개이신가요?"],
+    ["パスポートを見せていただけますか","パスポートを みせていただけますか","passport wo misete itadakemasu ka","파스포-토오 미세테 이타다케마스카","여권을 보여주시겠어요?"],
+    ["こちらの列に並んでください","こちらの れつに ならんでください","kochira no retsu ni narande kudasai","코치라노 레츠니 나란데 쿠다사이","이 줄에 서 주세요"],
+    ["次の電車は5分後に来ます","つぎの でんしゃは ごふんごに きます","tsugi no densha wa gofungo ni kimasu","츠기노 덴샤와 고훈고니 키마스","다음 열차는 5분 후에 옵니다"],
+    ["危ないですから下がってください","あぶないですから さがってください","abunai desu kara sagatte kudasai","아부나이데스카라 사갓테 쿠다사이","위험하니 물러나 주세요"],
+    ["乗り換えが必要です","のりかえが ひつようです","norikae ga hitsuyou desu","노리카에가 히츠요-데스","환승이 필요합니다"],
+    ["整理券をお取りください","せいりけんを おとりください","seiriken wo otori kudasai","세이리켄오 오토리쿠다사이","번호표를 뽑아 주세요"]
+  ],
+  stay:[
+    ["ご予約はございますか","ごよやくは ございますか","goyoyaku wa gozaimasu ka","고요야쿠와 고자이마스카","예약하셨나요?"],
+    ["こちらにサインをお願いします","こちらに サインを おねがいします","kochira ni sign wo onegaishimasu","코치라니 사인오 오네가이시마스","여기에 서명 부탁드립니다"],
+    ["お部屋は305号室です","おへやは さんびゃくごごうしつです","oheya wa sanbyaku go goushitsu desu","오헤야와 산뱌쿠고 고-시츠데스","방은 305호입니다"],
+    ["朝食は1階のレストランです","ちょうしょくは いっかいの レストランです","choushoku wa ikkai no restaurant desu","쵸-쇼쿠와 익카이노 레스토랑데스","조식은 1층 레스토랑입니다"],
+    ["ごゆっくりどうぞ","ごゆっくり どうぞ","goyukkuri douzo","고육쿠리 도-조","편히 쉬세요"],
+    ["何かご要望はありますか","なにか ごようぼうは ありますか","nanika goyoubou wa arimasu ka","나니카 고요-보-와 아리마스카","필요하신 것 있으신가요?"],
+    ["荷物はロビーでお預かりします","にもつは ロビーで おあずかりします","nimotsu wa lobby de oazukari shimasu","니모츠와 로비-데 오아즈카리시마스","짐은 로비에서 맡아드리겠습니다"]
+  ],
+  food:[
+    ["何名様ですか","なんめいさまですか","nanmeisama desu ka","난메-사마데스카","몇 분이세요?"],
+    ["こちらのお席へどうぞ","こちらの おせきへ どうぞ","kochira no oseki e douzo","코치라노 오세키에 도-조","이쪽 자리로 오세요"],
+    ["ご注文はお決まりですか","ごちゅうもんは おきまりですか","gochuumon wa okimari desu ka","고츄-몬와 오키마리데스카","주문 정하셨나요?"],
+    ["以上でよろしいですか","いじょうで よろしいですか","ijou de yoroshii desu ka","이죠-데 요로시이데스카","이걸로 다 되셨나요?"],
+    ["お飲み物は先にお持ちします","おのみものは さきに おもちします","onomimono wa saki ni omochi shimasu","오노미모노와 사키니 오모치시마스","음료는 먼저 갖다 드릴게요"],
+    ["お会計は1,200円になります","おかいけいは せんにひゃくえんに なります","okaikei wa sen nihyaku en ni narimasu","오카이케-와 센니햐쿠엔니 나리마스","계산은 1,200엔입니다"],
+    ["お箸は何膳お付けしますか","おはしは なんぜん おつけしますか","ohashi wa nanzen otsuke shimasu ka","오하시와 난젠 오츠케시마스카","젓가락은 몇 개 드릴까요?"]
+  ],
+  shop:[
+    ["何かお探しですか","なにか おさがしですか","nanika osagashi desu ka","나니카 오사가시데스카","뭐 찾으시는 거 있으세요?"],
+    ["ご試着なさいますか","ごしちゃく なさいますか","goshichaku nasaimasu ka","고시챠쿠 나사이마스카","입어보시겠어요?"],
+    ["こちらのサイズはございません","こちらの サイズは ございません","kochira no size wa gozaimasen","코치라노 사이즈와 고자이마셍","이 사이즈는 없습니다"],
+    ["ポイントカードはお持ちですか","ポイントカードは おもちですか","point card wa omochi desu ka","포인토카-도와 오모치데스카","포인트 카드 있으신가요?"],
+    ["レジ袋はご利用ですか","レジぶくろは ごりようですか","reji bukuro wa goriyou desu ka","레지부쿠로와 고리요-데스카","봉투 필요하신가요?"],
+    ["免税のお手続きをいたします","めんぜいの おてつづきを いたします","menzei no otetsuzuki wo itashimasu","멘제-노 오테츠즈키오 이타시마스","면세 수속을 해드리겠습니다"],
+    ["こちらでお会計いたします","こちらで おかいけい いたします","kochira de okaikei itashimasu","코치라데 오카이케- 이타시마스","여기서 계산해드리겠습니다"]
+  ],
+  sight:[
+    ["チケットはこちらでございます","チケットは こちらで ございます","ticket wa kochira de gozaimasu","치켓토와 코치라데 고자이마스","티켓은 여기 있습니다"],
+    ["写真撮影はご遠慮ください","しゃしんさつえいは ごえんりょください","shashin satsuei wa goenryo kudasai","샤신 사츠에-와 고엔료 쿠다사이","사진 촬영은 삼가주세요"],
+    ["こちらの順路でご覧ください","こちらの じゅんろで ごらんください","kochira no junro de goran kudasai","코치라노 쥰로데 고란쿠다사이","이 동선으로 둘러봐 주세요"],
+    ["出口はあちらです","でぐちは あちらです","deguchi wa achira desu","데구치와 아치라데스","출구는 저쪽입니다"],
+    ["待ち時間は30分ほどです","まちじかんは さんじゅっぷんほどです","machi jikan wa sanjuppun hodo desu","마치지캉와 산쥽푼호도데스","대기 시간은 30분 정도입니다"],
+    ["靴を脱いでください","くつを ぬいでください","kutsu wo nuide kudasai","쿠츠오 누이데 쿠다사이","신발을 벗어 주세요"],
+    ["ここから先は立ち入り禁止です","ここから さきは たちいりきんしです","koko kara saki wa tachiiri kinshi desu","코코카라 사키와 타치이리 킨시데스","여기서부터는 출입 금지입니다"]
+  ],
+  smalltalk:[
+    ["どこから来ましたか","どこから きましたか","doko kara kimashita ka","도코카라 키마시타카","어디서 오셨어요?"],
+    ["日本は楽しいですか","にほんは たのしいですか","nihon wa tanoshii desu ka","니혼와 타노시-데스카","일본은 즐거우세요?"],
+    ["日本語お上手ですね","にほんご おじょうずですね","nihongo ojouzu desu ne","니홍고 오죠-즈데스네","일본어 잘하시네요"],
+    ["どれくらい滞在しますか","どれくらい たいざいしますか","dorekurai taizai shimasu ka","도레쿠라이 타이자이시마스카","얼마나 머무르세요?"],
+    ["気をつけて","きをつけて","ki wo tsukete","키오 츠케테","조심하세요"],
+    ["また来てくださいね","また きてくださいね","mata kite kudasai ne","마타 키테 쿠다사이네","또 오세요"],
+    ["良い一日を","よいいちにちを","yoi ichinichi wo","요이 이치니치오","좋은 하루 되세요"]
+  ],
+  emg:[
+    ["大丈夫ですか","だいじょうぶですか","daijoubu desu ka","다이죠-부데스카","괜찮으세요?"],
+    ["救急車を呼びましょうか","きゅうきゅうしゃを よびましょうか","kyuukyuusha wo yobimashou ka","큐-큐-샤오 요비마쇼-카","구급차를 불러드릴까요?"],
+    ["こちらにおかけください","こちらに おかけください","kochira ni okake kudasai","코치라니 오카케 쿠다사이","여기 앉으세요"],
+    ["警察が来ます","けいさつが きます","keisatsu ga kimasu","케-사츠가 키마스","경찰이 올 거예요"],
+    ["保険証はありますか","ほけんしょうは ありますか","hokenshou wa arimasu ka","호켄쇼-와 아리마스카","보험증 있으신가요?"],
+    ["ゆっくり深呼吸してください","ゆっくり しんこきゅうしてください","yukkuri shinkokyuu shite kudasai","육쿠리 신코큐- 시테 쿠다사이","천천히 심호흡하세요"],
+    ["どうしましたか","どうしましたか","dou shimashita ka","도-시마시타카","무슨 일이세요?"]
+  ]
+};
+const QUIZ_STAGE_IDS = ['greet','transit','stay','food','shop','sight','smalltalk','emg'];
+
 /* ------------------------------------------------------------------ */
 const state = { wrongPool:new Map() };
 
@@ -579,7 +657,7 @@ function renderStages(){
     <section class="quiz-section" id="quiz">
       <div id="quizIntro">
         <h2>여정 확인 퀴즈</h2>
-        <p>파트를 골라 발음을 듣고 뜻을 맞혀보세요. 전체 표현 중 무작위 10문제가 출제됩니다.</p>
+        <p>현지인·직원이 나에게 건네는 말을 듣고, 무슨 뜻인지 맞혀보세요. 전체 표현 중 무작위 10문제가 출제됩니다.</p>
         <div class="quiz-scope-row" id="quizScopeRow"></div>
         <button class="quiz-start-btn" onclick="startQuiz()">퀴즈 시작하기</button>
         <br>
@@ -667,7 +745,10 @@ function renderQuizScopeChips(){
   const row = document.getElementById('quizScopeRow');
   if(!row) return;
   let html = `<button class="scope-chip active" onclick="setScope('all',this)">전체</button>`;
-  html += STAGES.map(s=>`<button class="scope-chip" onclick="setScope('${s.id}',this)">${s.icon} ${s.label}</button>`).join('');
+  html += QUIZ_STAGE_IDS.map(id=>{
+    const s = STAGES.find(x=>x.id===id);
+    return `<button class="scope-chip" onclick="setScope('${id}',this)">${s.icon} ${s.label}</button>`;
+  }).join('');
   row.innerHTML = html;
 }
 function setScope(id, btnEl){
@@ -679,11 +760,11 @@ function setScope(id, btnEl){
 function buildQuizPool(scope){
   if(scope === 'all'){
     const all = [];
-    STAGES.forEach(s=> s.phrases.forEach(p=> all.push({jp:p[0], kr:p[4]})));
+    QUIZ_STAGE_IDS.forEach(id=> LISTENING_BANK[id].forEach(p=> all.push({jp:p[0], kr:p[4]})));
     return all;
   }
-  const st = STAGES.find(s=>s.id===scope);
-  return st ? st.phrases.map(p=>({jp:p[0], kr:p[4]})) : [];
+  const arr = LISTENING_BANK[scope];
+  return arr ? arr.map(p=>({jp:p[0], kr:p[4]})) : [];
 }
 
 function updateWrongUI(){
@@ -723,7 +804,7 @@ function renderQuizQuestion(){
   const q = quizQuestions[quizIndex];
   document.getElementById('quizProgress').textContent = `Q${quizIndex+1} / ${quizQuestions.length}   ·   SCORE ${quizScore}`;
   document.getElementById('quizQ').innerHTML = `
-    <div class="prompt-label">문장을 듣고, 알맞은 뜻을 골라보세요</div>
+    <div class="prompt-label">현지인이 이렇게 말했어요. 무슨 뜻일까요?</div>
     <button class="quiz-listen-btn" onclick="playQuizAudio(this)">🔊 발음 듣기</button>
     <div class="quiz-jp-text" id="quizJpText">${q.prompt}</div>
     <button class="quiz-reveal-btn" onclick="toggleQuizText()">👁 글자로 확인하기</button>
